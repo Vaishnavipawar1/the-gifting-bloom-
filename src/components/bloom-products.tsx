@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { bouquetBuilderEnabled, colourValue, type Product } from "@/lib/bloom";
 import { analyticsItem, trackBloomEvent } from "@/lib/bloom-analytics";
+import { collectionForCategory } from "@/lib/bloom-seo";
 
 const cardImageSizes = "(max-width: 920px) 46vw, (max-width: 1416px) 23vw, 312px";
 const detailImageSizes = "(max-width: 700px) 92vw, (max-width: 1416px) 43vw, 610px";
@@ -146,6 +147,7 @@ export function GiftDetails({ product }: { product: Product }) {
 
 function PreviewDetails({ product }: { product: Product }) {
   const canCustomise = bouquetBuilderEnabled && product.category === "bouquets";
+  const collection = collectionForCategory(product.category);
   return (
     <div className="quick-view-details">
       {product.categoryName && <p className="eyebrow">{product.categoryName}</p>}
@@ -186,9 +188,9 @@ function PreviewDetails({ product }: { product: Product }) {
         <DialogClose asChild>
           <Link
             className="text-link"
-            to="/"
-            hash={canCustomise ? "customise" : "collection"}
-            search={canCustomise ? true : { category: product.category }}
+            to={canCustomise ? "/" : (collection?.path ?? "/")}
+            hash={canCustomise ? "customise" : collection ? undefined : "collection"}
+            search={canCustomise ? true : collection ? undefined : { category: product.category }}
           >
             {canCustomise ? "Customise a bouquet" : "See more in this category"}
             <ArrowRight size={15} />
@@ -260,7 +262,11 @@ export function ProductCard({
         if (open) trackBloomEvent("view_item", { ecommerce: { items: [analyticsItem(product)] } });
       }}
     >
-      <article className="product-card">
+      <article
+        className="product-card"
+        data-product-category={product.category}
+        data-product-slug={product.slug}
+      >
         <div className="product-media">
           {embedded ? (
             <DialogTrigger asChild>

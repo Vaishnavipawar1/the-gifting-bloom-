@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "./bloom-navigation";
+import { Link } from "./bloom-navigation";
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
 import { ArrowRight, ArrowUpRight, Instagram, Play } from "lucide-react";
@@ -37,7 +37,6 @@ const featuredCategories = [
 ] as const;
 export function Home({ occasion, category }: { occasion: string; category: string }) {
   const { products, reviews, reels, settings } = useBloom();
-  const navigate = useNavigate();
   const [search] = useSearchParams();
   const giftSlug = search.get("gift");
   const gift = giftSlug ? products.find((product) => product.slug === giftSlug) : undefined;
@@ -66,24 +65,7 @@ export function Home({ occasion, category }: { occasion: string; category: strin
               const product = products.find((item) => item.category === slug && item.image_url);
               const collection = collectionForCategory(slug)!;
               return (
-                <Link
-                  to={collection.path}
-                  onClick={(event) => {
-                    if (
-                      event.defaultPrevented ||
-                      event.button !== 0 ||
-                      event.metaKey ||
-                      event.altKey ||
-                      event.ctrlKey ||
-                      event.shiftKey
-                    )
-                      return;
-                    event.preventDefault();
-                    void navigate({ to: "/", hash: "collection", search: { category: slug } });
-                  }}
-                  key={slug}
-                  className="feeling-card"
-                >
+                <Link to={collection.path} key={slug} className="feeling-card">
                   <div className="feeling-media">
                     <ProductImage src={product?.image_url} alt="" />
                   </div>

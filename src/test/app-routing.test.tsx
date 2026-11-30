@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { App, galleryRedirect, resolvePage } from "@/app";
+import { App, categoryRedirect, galleryRedirect, resolvePage } from "@/app";
 import { BloomShell } from "@/components/bloom-shell";
 import { Contact } from "@/components/bloom-content";
+import { Gallery } from "@/components/bloom-gallery";
 import type { StoreData } from "@/lib/bloom-api";
 import { studioCollection, withStudioCollection } from "@/lib/bloom-collection";
 import { bouquetBuilderEnabled, matchesProductCategory, matchesProductColours } from "@/lib/bloom";
@@ -198,9 +199,42 @@ describe("App routing", () => {
     expect(studioCollection.every((product) => product.image_url && !product.is_demo)).toBe(true);
     expect(
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
-    ).toHaveLength(30);
+    ).toHaveLength(31);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(59);
+    expect(new Set(photos).size).toBe(63);
+  });
+
+  it("shows the four new gifts first in the homepage collection", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <BloomShell store={catalogue} refreshStore={async () => {}}>
+          <Gallery embedded />
+        </BloomShell>
+      </MemoryRouter>,
+    );
+    const collection = within(container.querySelector<HTMLElement>("#collection")!);
+    expect(collection.getByRole("heading", { name: "Find a bloom to give." })).toBeInTheDocument();
+    expect(collection.getByRole("link", { name: "Car Dashboard Pots" })).toHaveAttribute(
+      "href",
+      "/car-dashboard-pots",
+    );
+    const cards = collection.getAllByRole("article").slice(0, 4);
+    const gifts = [
+      ["Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
+      ["Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
+      ["Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
+      ["Red Lily in Pink Marble Wrap", "red-lily-pink-marble-wrap"],
+    ] as const;
+    gifts.forEach(([name, slug], index) => {
+      const card = within(cards[index]!);
+      const href = "/product/" + slug;
+      expect(card.getByRole("link", { name })).toHaveAttribute("href", href);
+      expect(card.getByRole("img")).toHaveAttribute(
+        "src",
+        expect.stringContaining("/collection/" + slug + ".jpg"),
+      );
+      expect(resolvePage(href, catalogue)).toMatchObject({ status: 200, title: name });
+    });
   });
 
   it("keeps live catalogue entries without duplicating studio products or returning old demos", () => {
@@ -230,6 +264,18 @@ describe("App routing", () => {
     expect(galleryRedirect(new URL("https://example.com/shop?occasion=Just%20Because"))).toBe(
       "/?occasion=Just+Because#collection",
     );
+  });
+
+  it("redirects old category URLs to clean collection paths", () => {
+    expect(categoryRedirect(new URLSearchParams("category=car-dashboard-pots"))).toBe(
+      "/car-dashboard-pots",
+    );
+    expect(
+      galleryRedirect(new URL("https://example.com/shop?category=bouquets&occasion=Birthdays")),
+    ).toBe("/bouquets?occasion=Birthdays");
+    expect(
+      categoryRedirect(new URLSearchParams("category=bouquets&gift=pocketful-of-sun")),
+    ).toBeUndefined();
   });
 
   it("finds typed colours in catalogue descriptions and recognises named shades", () => {

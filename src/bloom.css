@@ -575,6 +575,12 @@ body {
   object-fit: cover;
   object-position: center 54%;
 }
+.product-card[data-product-category="car-dashboard-pots"] .product-media img {
+  object-position: center 90%;
+}
+.product-card[data-product-slug="blush-flower-dashboard-pot"] .product-media img {
+  object-position: center 76%;
+}
 .craft-image img,
 .craft-image .image-fallback,
 .reel-cover img,
@@ -955,6 +961,7 @@ button.swatch[aria-pressed="true"] {
   font-weight: 600;
 }
 .shop-tabs :is(a, button):hover,
+.shop-tabs a[aria-current="page"],
 .shop-tabs a[data-status="active"],
 .shop-tabs button[aria-pressed="true"] {
   background: #f6dce4;

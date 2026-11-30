@@ -356,9 +356,7 @@ export function BloomStory() {
         <div className="story-gallery-reveal">
           <p>Every Love Story Deserves a Bloom.</p>
           <div>
-            <Link to="/" hash="collection" search={{ category: "bouquets" }}>
-              Explore Our Bouquets
-            </Link>
+            <Link to="/bouquets">Explore Our Bouquets</Link>
             <Link to="/" hash="collection" search={{}}>
               Explore the Gallery
             </Link>

@@ -11,6 +11,7 @@ import { getStore, type StoreData } from "@/lib/bloom-api";
 import { usePageAnalytics } from "@/lib/bloom-analytics";
 import { bouquetBuilderEnabled, type Product } from "@/lib/bloom";
 import {
+  collectionForCategory,
   collectionPages,
   hasPublishedProducts,
   homeSeo,
@@ -54,9 +55,19 @@ const ownerPages: Record<string, { title: string; description: string; view: () 
 };
 
 export function galleryRedirect(url: URL) {
+  const categoryPath = categoryRedirect(url.searchParams);
+  if (categoryPath) return categoryPath;
   const occasion = url.searchParams.get("occasion");
   const search = occasion ? "?" + new URLSearchParams({ occasion }).toString() : "";
   return "/" + search + "#collection";
+}
+
+export function categoryRedirect(search: URLSearchParams) {
+  const collection = collectionForCategory(search.get("category") ?? "");
+  if (!collection || search.has("gift") || search.has("giftColour")) return undefined;
+  const remaining = new URLSearchParams(search);
+  remaining.delete("category");
+  return remaining.size ? collection.path + "?" + remaining.toString() : collection.path;
 }
 
 export function resolvePage(
@@ -163,6 +174,8 @@ export function App({
         replace
       />
     );
+  const categoryPath = pathname === "/" ? categoryRedirect(search) : undefined;
+  if (categoryPath) return <Navigate to={categoryPath} replace />;
   const origin = siteOrigin(requestOrigin);
   const productPreview = page.product?.image_url && webUrl(page.product.image_url, origin)?.href;
   const previewImage = productPreview || new URL("/the-gifting-bloom-preview.jpg", origin).href;

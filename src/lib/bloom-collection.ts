@@ -21,6 +21,10 @@ import burgundyVaseFlowers from "@/assets/collection/burgundy-vase-flowers.jpg";
 import colourfulVaseStems from "@/assets/collection/colourful-vase-stems.jpg";
 import wrappedRedLily from "@/assets/collection/wrapped-red-lily.jpg";
 import lavenderBouquetAngle from "@/assets/collection/lavender-bouquet-angle.jpg";
+import sunflowerDaisyBouquetPinkMesh from "@/assets/collection/sunflower-daisy-bouquet-pink-mesh.jpg";
+import lavenderLilyBouquetPeachRibbon from "@/assets/collection/lavender-lily-bouquet-peach-ribbon.jpg";
+import blushFlowerDashboardPot from "@/assets/collection/blush-flower-dashboard-pot.jpg";
+import redLilyPinkMarbleWrap from "@/assets/collection/red-lily-pink-marble-wrap.jpg";
 import redLilyBouquet from "@/assets/collection/red-lily-bouquet.jpg";
 import blackWrapBurgundyLily from "@/assets/collection/black-wrap-burgundy-lily.jpg";
 import kraftSunflowerDaisyBouquet from "@/assets/collection/kraft-sunflower-daisy-bouquet.jpg";
@@ -147,6 +151,24 @@ export const studioCollection = [
     ["Blue", "Ivory", "Sage"],
     "Blue lilies and a daisy with pearl trim and a cream ribbon.",
     [occasions[1], occasions[2], occasions[3], occasions[5], occasions[7]],
+  ),
+  studioProduct(
+    sunflowerDaisyBouquetPinkMesh,
+    "sunflower-daisy-bouquet-pink-mesh",
+    "Sunflower and Daisy Bouquet in Pink Mesh",
+    "bouquets",
+    ["Gold", "Ivory", "Blush", "Sage"],
+    "Two yellow sunflowers and white daisies in printed kraft paper with dotted pink mesh.",
+    [occasions[1], occasions[4], occasions[5], occasions[7]],
+  ),
+  studioProduct(
+    lavenderLilyBouquetPeachRibbon,
+    "lavender-lily-bouquet-peach-ribbon",
+    "Lavender Lily Bouquet with Peach Ribbon",
+    "bouquets",
+    ["Lavender", "Blue", "Ivory", "Blush"],
+    "Lavender lilies and a tulip in pearl-trimmed blue wrapping, tied with a sheer peach ribbon.",
+    [occasions[0], occasions[1], occasions[2], occasions[3], occasions[7]],
   ),
   studioProduct(
     burgundyLilyBouquet,
@@ -276,6 +298,15 @@ export const studioCollection = [
     [occasions[0], occasions[1], occasions[3], occasions[7]],
   ),
   studioProduct(
+    blushFlowerDashboardPot,
+    "blush-flower-dashboard-pot",
+    "Blush Flower Dashboard Pot",
+    "car-dashboard-pots",
+    ["Blush", "Sage", "Brown", "Ivory"],
+    "A cluster of pale pink flowers in a miniature brown pot with white trim.",
+    [occasions[0], occasions[1], occasions[3], occasions[7]],
+  ),
+  studioProduct(
     burgundyVaseFlowers,
     "burgundy-vase-flowers",
     "Burgundy Vase Flowers",
@@ -300,6 +331,15 @@ export const studioCollection = [
     "single-flowers",
     ["Rose", "Gold", "Blue"],
     "A red lily with a golden centre, black paper and pearl-trimmed blue wrapping.",
+    [occasions[0], occasions[1], occasions[2], occasions[7]],
+  ),
+  studioProduct(
+    redLilyPinkMarbleWrap,
+    "red-lily-pink-marble-wrap",
+    "Red Lily in Pink Marble Wrap",
+    "single-flowers",
+    ["Rose", "Gold", "Blush", "Sage"],
+    "A single red lily with yellow stamens, gold-edged pink marble wrap and dotted pink mesh.",
     [occasions[0], occasions[1], occasions[2], occasions[7]],
   ),
   studioProduct(

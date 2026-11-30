@@ -4,7 +4,7 @@ import { renderToReadableStream } from "react-dom/server.edge";
 import { StaticRouter } from "react-router";
 import clientAssets from "./entry-client?assets=client";
 import serverAssets from "./entry-server?assets=ssr";
-import { App, galleryRedirect, resolvePage } from "./app";
+import { App, categoryRedirect, galleryRedirect, resolvePage } from "./app";
 import { BloomDocument } from "./bloom-document";
 import { getStore } from "./lib/bloom-api.server";
 import { renderErrorPage } from "./lib/error-page";
@@ -12,12 +12,17 @@ import { renderErrorPage } from "./lib/error-page";
 export default {
   async fetch(request: Request) {
     const url = new URL(request.url);
-    if (url.pathname.replace(/\/+$/, "") === "/shop") {
-      return new Response(null, { status: 301, headers: { Location: galleryRedirect(url) } });
-    }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
     }
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const redirect =
+      path === "/shop"
+        ? galleryRedirect(url)
+        : path === "/"
+          ? categoryRedirect(url.searchParams)
+          : undefined;
+    if (redirect) return new Response(null, { status: 301, headers: { Location: redirect } });
     try {
       const store = await getStore();
       const status = resolvePage(url.pathname, store).status;

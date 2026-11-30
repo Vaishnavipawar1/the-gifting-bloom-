@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useState, type CSSProperties } from "react";
+import { useSearchParams } from "react-router";
 import {
   colourValue,
   matchesProductCategory,
@@ -41,6 +42,13 @@ import {
   GiftDetails,
 } from "./bloom-products";
 
+const latestCollectionSlugs = new Set([
+  "sunflower-daisy-bouquet-pink-mesh",
+  "lavender-lily-bouquet-peach-ribbon",
+  "blush-flower-dashboard-pot",
+  "red-lily-pink-marble-wrap",
+]);
+
 export function Gallery({
   collection,
   initialOccasion = "",
@@ -53,26 +61,18 @@ export function Gallery({
   embedded?: boolean;
 }) {
   const { products, categories, settings } = useBloom();
-  const navigate = useNavigate();
+  const [search] = useSearchParams();
   const category = collection?.filter;
   const currentCategory = categories.find(({ slug }) => slug === category);
   const categoryImage = currentCategory && settings["category-image:" + currentCategory.id];
   const filterCategory = category || initialCategory;
-  function selectCategory(slug: string) {
-    void navigate({
-      to: "/",
-      search: slug ? { category: slug, occasion: initialOccasion || undefined } : {},
-      hash: true,
-      resetScroll: false,
-      replace: true,
-    });
-  }
+  const filterOccasion = initialOccasion || search.get("occasion") || "";
   const options = new Map(
     products
       .filter((item) => item.category)
       .map(({ category, categoryName }) => [category, categoryName]),
   );
-  if (filterCategory === "mini-gifts") {
+  if (collection || filterCategory === "mini-gifts") {
     options.set("mini-gifts", "Mini gifts");
   }
   const matches = products.filter(
@@ -80,8 +80,14 @@ export function Gallery({
       (collection
         ? matchesCollection(item, collection.filter)
         : matchesProductCategory(item.category, filterCategory)) &&
-      (!initialOccasion || item.occasions.includes(initialOccasion)),
+      (!filterOccasion || item.occasions.includes(filterOccasion)),
   );
+  if (embedded) {
+    matches.sort(
+      (a, b) =>
+        Number(latestCollectionSlugs.has(b.slug)) - Number(latestCollectionSlugs.has(a.slug)),
+    );
+  }
   const Container = embedded ? "section" : "main";
 
   return (
@@ -110,46 +116,35 @@ export function Gallery({
           <ProductImage src={categoryImage} alt="" />
         </div>
       )}
-      {embedded ? (
-        <div className="shop-tabs" aria-label="Gift collections">
-          <button
-            type="button"
-            aria-pressed={!filterCategory && !initialOccasion}
-            onClick={() => selectCategory("")}
-          >
-            All gifts
-          </button>
-          {[...options].map(([slug, name]) => (
-            <button
+      <nav className="shop-tabs" aria-label="Gift collections">
+        <Link
+          to="/"
+          hash="collection"
+          aria-current={!filterCategory && !filterOccasion ? "page" : undefined}
+        >
+          All gifts
+        </Link>
+        {[...options].map(([slug, name]) => {
+          const destination = collectionForCategory(slug);
+          return (
+            <Link
               key={slug}
-              type="button"
-              aria-pressed={filterCategory === slug}
-              onClick={() => selectCategory(slug)}
+              to={destination?.path ?? "/"}
+              hash={destination ? undefined : "collection"}
+              search={{
+                category: destination ? undefined : slug,
+                occasion: filterOccasion || undefined,
+              }}
+              aria-current={(destination?.filter ?? slug) === filterCategory ? "page" : undefined}
             >
               {name}
-            </button>
-          ))}
-          <Link to="/" hash="gift-finder" search={true}>
-            Gift finder <ArrowRight size={15} />
-          </Link>
-        </div>
-      ) : (
-        <div className="shop-tabs">
-          <Link
-            to="/"
-            hash="collection"
-            search={{}}
-            activeOptions={{ exact: true, includeSearch: false }}
-          >
-            All gifts
-          </Link>
-          <Link to="/bouquets">Bouquets</Link>
-          <Link to="/mini-gifts">Mini gifts</Link>
-          <Link to="/gift-finder">
-            Gift finder <ArrowRight size={15} />
-          </Link>
-        </div>
-      )}
+            </Link>
+          );
+        })}
+        <Link to={embedded ? "/" : "/gift-finder"} hash={embedded ? "gift-finder" : undefined}>
+          Gift finder <ArrowRight size={15} />
+        </Link>
+      </nav>
       <p className="fine result-count" aria-live="polite">
         {matches.length} {matches.length === 1 ? "gift" : "gifts"}
       </p>

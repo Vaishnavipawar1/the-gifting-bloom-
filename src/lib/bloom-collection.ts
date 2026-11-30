@@ -22,6 +22,7 @@ import colourfulVaseStems from "@/assets/collection/colourful-vase-stems.jpg";
 import wrappedRedLily from "@/assets/collection/wrapped-red-lily.jpg";
 import lavenderBouquetAngle from "@/assets/collection/lavender-bouquet-angle.jpg";
 import sunflowerDaisyBouquetPinkMesh from "@/assets/collection/sunflower-daisy-bouquet-pink-mesh.jpg";
+import sunflowerDaisyBouquetGoldBow from "@/assets/collection/sunflower-daisy-bouquet-gold-bow.jpg";
 import lavenderLilyBouquetPeachRibbon from "@/assets/collection/lavender-lily-bouquet-peach-ribbon.jpg";
 import blushFlowerDashboardPot from "@/assets/collection/blush-flower-dashboard-pot.jpg";
 import redLilyPinkMarbleWrap from "@/assets/collection/red-lily-pink-marble-wrap.jpg";
@@ -115,14 +116,14 @@ function studioProduct(
 
 export const studioCollection = [
   studioProduct(
-    sunflowerBouquet,
+    sunflowerBouquetAngle,
     "pocketful-of-sun",
     "Sunflower Bouquet",
     "bouquets",
     ["Gold", "Sage"],
     "Two handmade yellow sunflowers with white accents in printed kraft wrap.",
     [occasions[1], occasions[4], occasions[5], occasions[7]],
-    [sunflowerBouquetAngle],
+    [sunflowerBouquet],
   ),
   studioProduct(
     mixedFlowerBouquet,
@@ -151,6 +152,15 @@ export const studioCollection = [
     ["Blue", "Ivory", "Sage"],
     "Blue lilies and a daisy with pearl trim and a cream ribbon.",
     [occasions[1], occasions[2], occasions[3], occasions[5], occasions[7]],
+  ),
+  studioProduct(
+    sunflowerDaisyBouquetGoldBow,
+    "sunflower-daisy-bouquet-gold-bow",
+    "Sunflower and Daisy Bouquet with Gold Bow",
+    "bouquets",
+    ["Gold", "Sage", "Ivory"],
+    "A single yellow sunflower and white daisies in printed kraft paper, tied with a sheer gold bow.",
+    [occasions[1], occasions[4], occasions[5], occasions[7]],
   ),
   studioProduct(
     sunflowerDaisyBouquetPinkMesh,

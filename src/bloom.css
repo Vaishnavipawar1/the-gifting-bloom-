@@ -581,6 +581,9 @@ body {
 .product-card[data-product-slug="blush-flower-dashboard-pot"] .product-media img {
   object-position: center 76%;
 }
+.product-card[data-product-slug="single-sunflower"] .product-media img {
+  object-position: center 34%;
+}
 .craft-image img,
 .craft-image .image-fallback,
 .reel-cover img,
@@ -589,10 +592,15 @@ body {
   height: 100%;
   object-fit: cover;
 }
-.demo-pill {
+.product-photo-pill {
   position: absolute;
   top: 12px;
   left: 12px;
+  pointer-events: none;
+}
+.most-selling-pill {
+  background: var(--plum);
+  color: #fffaf6;
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -1976,7 +1984,7 @@ progress {
   .product-actions .product-cta {
     padding-inline: 9px;
   }
-  .demo-pill {
+  .product-photo-pill {
     top: 8px;
     left: 6px;
     padding: 1px 5px;

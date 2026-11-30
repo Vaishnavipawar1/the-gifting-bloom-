@@ -201,10 +201,10 @@ describe("App routing", () => {
       studioCollection.filter((product) => matchesProductCategory(product.category, "mini-gifts")),
     ).toHaveLength(31);
     const photos = studioCollection.flatMap(({ image_url, images }) => [image_url, ...images]);
-    expect(new Set(photos).size).toBe(63);
+    expect(new Set(photos).size).toBe(64);
   });
 
-  it("shows the four new gifts first in the homepage collection", () => {
+  it("shows homepage collection gifts in their requested positions with their photos", () => {
     const { container } = render(
       <MemoryRouter>
         <BloomShell store={catalogue} refreshStore={async () => {}}>
@@ -218,23 +218,36 @@ describe("App routing", () => {
       "href",
       "/car-dashboard-pots",
     );
-    const cards = collection.getAllByRole("article").slice(0, 4);
+    const cards = collection.getAllByRole("article");
     const gifts = [
-      ["Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
-      ["Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
-      ["Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
-      ["Red Lily in Pink Marble Wrap", "red-lily-pink-marble-wrap"],
+      [0, "Sunflower Bouquet", "pocketful-of-sun", "sunflower-bouquet-angle"],
+      [1, "Lavender Lily Bouquet with Peach Ribbon", "lavender-lily-bouquet-peach-ribbon"],
+      [2, "Blush Flower Dashboard Pot", "blush-flower-dashboard-pot"],
+      [3, "Red Lily in Pink Marble Wrap", "red-lily-pink-marble-wrap"],
+      [8, "Sunflower and Daisy Bouquet in Pink Mesh", "sunflower-daisy-bouquet-pink-mesh"],
+      [12, "Sunflower and Daisy Bouquet with Gold Bow", "sunflower-daisy-bouquet-gold-bow"],
     ] as const;
-    gifts.forEach(([name, slug], index) => {
+    gifts.forEach(([index, name, slug, photo = slug]) => {
       const card = within(cards[index]!);
       const href = "/product/" + slug;
       expect(card.getByRole("link", { name })).toHaveAttribute("href", href);
       expect(card.getByRole("img")).toHaveAttribute(
         "src",
-        expect.stringContaining("/collection/" + slug + ".jpg"),
+        expect.stringContaining("/collection/" + photo + ".jpg"),
       );
       expect(resolvePage(href, catalogue)).toMatchObject({ status: 200, title: name });
     });
+    expect(
+      collection
+        .getAllByText("Most Selling")
+        .map((badge) => badge.closest("article")?.dataset["productSlug"]),
+    ).toEqual([
+      "pocketful-of-sun",
+      "lavender-lily-bouquet-peach-ribbon",
+      "lavender-letter",
+      "sunflower-daisy-bouquet-pink-mesh",
+      "kraft-sunflower-daisy-bouquet",
+    ]);
   });
 
   it("keeps live catalogue entries without duplicating studio products or returning old demos", () => {

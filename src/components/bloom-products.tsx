@@ -15,6 +15,13 @@ import { collectionForCategory } from "@/lib/bloom-seo";
 
 const cardImageSizes = "(max-width: 920px) 46vw, (max-width: 1416px) 23vw, 312px";
 const detailImageSizes = "(max-width: 700px) 92vw, (max-width: 1416px) 43vw, 610px";
+const mostSellingGiftSlugs = new Set([
+  "lavender-lily-bouquet-peach-ribbon",
+  "sunflower-daisy-bouquet-pink-mesh",
+  "pocketful-of-sun",
+  "lavender-letter",
+  "kraft-sunflower-daisy-bouquet",
+]);
 
 export function ProductImage({
   src,
@@ -289,7 +296,13 @@ export function ProductCard({
               {photo}
             </Link>
           )}
-          {product.is_demo && <span className="pill demo-pill">Illustration</span>}
+          {product.is_demo ? (
+            <span className="pill product-photo-pill">Illustration</span>
+          ) : (
+            mostSellingGiftSlugs.has(product.slug) && (
+              <span className="pill product-photo-pill most-selling-pill">Most Selling</span>
+            )
+          )}
         </div>
         <div className="product-info">
           <div className="product-title">

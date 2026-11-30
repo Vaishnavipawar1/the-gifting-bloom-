@@ -43,11 +43,19 @@ import {
 } from "./bloom-products";
 
 const latestCollectionSlugs = new Set([
+  "pocketful-of-sun",
+  "sunflower-daisy-bouquet-gold-bow",
   "sunflower-daisy-bouquet-pink-mesh",
   "lavender-lily-bouquet-peach-ribbon",
   "blush-flower-dashboard-pot",
   "red-lily-pink-marble-wrap",
 ]);
+
+// Move the later card first so placing the earlier one preserves both desktop row starts.
+const homepageBouquetPositions = [
+  ["sunflower-daisy-bouquet-gold-bow", 12],
+  ["sunflower-daisy-bouquet-pink-mesh", 8],
+] as const;
 
 export function Gallery({
   collection,
@@ -87,6 +95,14 @@ export function Gallery({
       (a, b) =>
         Number(latestCollectionSlugs.has(b.slug)) - Number(latestCollectionSlugs.has(a.slug)),
     );
+    if (!filterCategory && !filterOccasion) {
+      for (const [slug, position] of homepageBouquetPositions) {
+        const index = matches.findIndex((product) => product.slug === slug);
+        if (index === -1) continue;
+        const [product] = matches.splice(index, 1);
+        if (product) matches.splice(position, 0, product);
+      }
+    }
   }
   const Container = embedded ? "section" : "main";
 
